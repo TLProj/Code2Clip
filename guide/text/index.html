@@ -59,7 +59,12 @@ Start with the scene and style 1 only. I will ask for the other styles one by on
 <ul><li><b>One command installs it all</b> (Node, Remotion, 3D, Python, ffmpeg), Windows and Mac.</li>
 <li><b>One prompt makes the whole video</b>: script, scenes, voice, music, captions, Instagram + TikTok exports.</li>
 <li><b>Every scene from the channel</b> as an editable template, plus each new one as it comes out.</li>
-<li><b>A full video walkthrough</b>, from install to your first posted video.</li></ul><span class="soon">Coming soon. Left your email in DM? You'll be the first to know.</span></section>
+<li><b>A full video walkthrough</b>, from install to your first posted video.</li></ul><form class="signup" data-kit="10258294" novalidate>
+<label for="em">Get the next guides first + early access to the Kit</label>
+<div class="row"><input id="em" type="email" name="email_address" placeholder="your@email.com" autocomplete="email" required>
+<button class="btn" type="submit">Notify me</button></div>
+<input type="hidden" name="fields[guide]" value="text"><input type="hidden" name="fields[source]" value="site">
+<p class="msg" role="status"></p><small>No spam. One email per new guide. Unsubscribe anytime.</small></form></section>
 <h2>More free guides</h2><div class="more"><a href="../../guide/game/"><img loading="lazy" src="../../guide/game/cover.jpg" alt=""><span>8 Game art styles</span><small>Keyword: GAME</small></a><a href="../../guide/beat/"><img loading="lazy" src="../../guide/beat/cover.jpg" alt=""><span>8 Music visualizers</span><small>Keyword: BEAT</small></a><a href="../../guide/captions/"><img loading="lazy" src="../../guide/captions/cover.jpg" alt=""><span>8 Caption styles</span><small>Keyword: CAPTIONS</small></a><a href="../../guide/light/"><img loading="lazy" src="../../guide/light/cover.jpg" alt=""><span>8 Lighting setups</span><small>Keyword: LIGHT</small></a><a href="../../guide/ads/"><img loading="lazy" src="../../guide/ads/cover.jpg" alt=""><span>8 Ad styles</span><small>Keyword: ADS</small></a><a href="../../guide/logo/"><img loading="lazy" src="../../guide/logo/cover.jpg" alt=""><span>8 Logo reveals</span><small>Keyword: LOGO</small></a><a href="../../guide/vfx/"><img loading="lazy" src="../../guide/vfx/cover.jpg" alt=""><span>8 VFX effects</span><small>Keyword: VFX</small></a><a href="../../guide/edit/"><img loading="lazy" src="../../guide/edit/cover.jpg" alt=""><span>8 Transitions </span><small>Keyword: EDIT</small></a><a href="../../guide/3d/"><img loading="lazy" src="../../guide/3d/cover.jpg" alt=""><span>8 3D looks</span><small>Keyword: 3D</small></a><a href="../../guide/2d/"><img loading="lazy" src="../../guide/2d/cover.jpg" alt=""><span>8 2D styles</span><small>Keyword: 2D</small></a><a href="../../guide/camera/"><img loading="lazy" src="../../guide/camera/cover.jpg" alt=""><span>8 Camera moves</span><small>Keyword: CAMERA</small></a><a href="../../guide/styles/"><img loading="lazy" src="../../guide/styles/cover.jpg" alt=""><span>8 Video styles</span><small>Keyword: STYLES</small></a></div>
 <footer>Code2Clip is an independent creator, not affiliated with Anthropic or OpenAI. Claude Code is a product of Anthropic; Codex is a product of OpenAI. Remotion is free for individuals and small teams; companies may need a <a href="https://www.remotion.dev/license">Remotion license</a>.</footer>
 </div><script>
@@ -69,4 +74,11 @@ document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()
  b.textContent='Copied';b.classList.add('ok');setTimeout(()=>{b.textContent='Copy';b.classList.remove('ok')},1600)}));
 const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.play().catch(()=>{})}else v.pause()}),{threshold:.25});
 document.querySelectorAll('video').forEach(v=>io.observe(v));
+document.querySelectorAll('form.signup').forEach(f=>f.addEventListener('submit',async e=>{
+ e.preventDefault();const m=f.querySelector('.msg'),em=f.querySelector('input[type=email]'),b=f.querySelector('button');
+ if(!/^[^@ ]+@[^@ ]+[.][^@ ]+$/.test(em.value.trim())){m.textContent='Please enter a valid email.';return}
+ b.disabled=true;m.textContent='Sending...';
+ try{const r=await fetch('https://app.kit.com/forms/'+f.dataset.kit+'/subscriptions',{method:'POST',headers:{Accept:'application/json'},body:new FormData(f)});
+  if(!r.ok)throw 0;f.querySelector('.row').remove();m.textContent="You're in! Check your inbox to confirm."}
+ catch(_){b.disabled=false;m.textContent='Something went wrong, please try again.'}}));
 </script></body></html>
