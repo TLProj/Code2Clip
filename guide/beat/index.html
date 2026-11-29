@@ -1,0 +1,72 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>8 Music visualizers: free guide | Code2Clip</title><meta name="description" content="One track, 8 music visualizers: the exact prompts to rebuild it with Claude Code + Remotion.">
+<meta property="og:title" content="8 Music visualizers: free guide | Code2Clip"><meta property="og:description" content="One track, 8 music visualizers: the exact prompts to rebuild it with Claude Code + Remotion."><meta property="og:image" content="https://tlproj.github.io/Code2Clip/guide/beat/cover.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../style.css"></head><body><div class="wrap">
+<header class="top"><a class="logo" href="../../"><i>&lt;/&gt;</i><span>Code<b>2</b>Clip</span></a></header>
+<section class="hero"><div><span class="kick">Free guide · BEAT</span>
+<h1>8 <em>Music</em> visualizers</h1>
+<p class="lead">One track, 8 music visualizers. 100% code, made with Claude Code. Here are the exact prompts to rebuild it yourself.</p></div>
+<img src="cover.jpg" alt="One track, 8 music visualizers"></section>
+<h2>How it works</h2><ol class="steps"><li>Install Remotion (free, 2 minutes).</li>
+<li>Open the folder in <b>Claude Code</b> (or Codex) and paste the starter prompt.</li>
+<li>Add the 8 styles one by one with the prompts below, and preview live in Remotion Studio.</li></ol>
+<h2>1. Install</h2><div class="code"><button class="copy" type="button">Copy</button><pre># Node 18+ required. Then:
+npx create-video@latest my-reel     # pick the &quot;Blank&quot; template
+cd my-reel
+npx remotion add @remotion/three    # 3D support (React Three Fiber)
+npm i three @react-three/fiber
+npx remotion studio                 # live preview in your browser</pre></div>
+<h2>2. Starter prompt</h2><div class="code"><button class="copy" type="button">Copy</button><pre>You are working in a Remotion project. Create a 1080x1920, 30 fps composition called StyleReel, about 20 seconds long.
+
+Subject: Music-reactive visuals driven by real audio analysis. Precompute, for every video frame, 32 frequency bands, the waveform, the level and a kick flag from the track (Python + numpy, or @remotion/media-utils), save them as data, then feed them to 8 three.js scenes in Remotion.
+
+The video shows 8 styles, one after the other, switching every ~2 seconds: 1) Spectrum ring, 2) Oscilloscope, 3) Radial pulse, 4) Particle burst, 5) Neon tunnel, 6) Synth terrain, 7) Liquid blob, 8) Galaxy.
+
+Rules: every animation is driven by useCurrentFrame() (no Math.random, no CSS transitions), each style has its own camera move and lighting, and at least 3 depth layers (background, hero, foreground particles).
+
+Start with the scene and style 1 only. I will ask for the other styles one by one.</pre></div>
+<h2>3. The 8 styles</h2><div class="grid"><article class="card">
+<video src="s1.mp4" poster="s1.jpg" muted loop playsinline preload="none"></video>
+<div><h3><span>#1</span>Spectrum ring</h3><p class="d">3D bars that jump on every kick</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre>Add style 1, &quot;Spectrum ring&quot; (3D bars that jump on every kick): A ring of 3D bars on a mirror floor, one bar per band, jumping on every kick. Keep the same subject and make it look like professional work, not a template.</pre></div></div></article><article class="card">
+<video src="s2.mp4" poster="s2.jpg" muted loop playsinline preload="none"></video>
+<div><h3><span>#2</span>Oscilloscope</h3><p class="d">Glowing waveform, live</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre>Add style 2, &quot;Oscilloscope&quot; (Glowing waveform, live): A glowing green waveform drawn live from the samples, with a phosphor trail. Keep the same subject and make it look like professional work, not a template.</pre></div></div></article><article class="card">
+<video src="s3.mp4" poster="s3.jpg" muted loop playsinline preload="none"></video>
+<div><h3><span>#3</span>Radial pulse</h3><p class="d">Rings that breathe with the bass</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre>Add style 3, &quot;Radial pulse&quot; (Rings that breathe with the bass): Concentric rings that breathe with the bass, with a magenta glow. Keep the same subject and make it look like professional work, not a template.</pre></div></div></article><article class="card">
+<video src="s4.mp4" poster="s4.jpg" muted loop playsinline preload="none"></video>
+<div><h3><span>#4</span>Particle burst</h3><p class="d">Thousands of sparks per beat</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre>Add style 4, &quot;Particle burst&quot; (Thousands of sparks per beat): Thousands of sparks explode from the centre on each kick. Keep the same subject and make it look like professional work, not a template.</pre></div></div></article><article class="card">
+<video src="s5.mp4" poster="s5.jpg" muted loop playsinline preload="none"></video>
+<div><h3><span>#5</span>Neon tunnel</h3><p class="d">Fly through the beat</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre>Add style 5, &quot;Neon tunnel&quot; (Fly through the beat): The camera flies through a tunnel of neon hexagons whose speed follows the level. Keep the same subject and make it look like professional work, not a template.</pre></div></div></article><article class="card">
+<video src="s6.mp4" poster="s6.jpg" muted loop playsinline preload="none"></video>
+<div><h3><span>#6</span>Synth terrain</h3><p class="d">The track becomes a landscape</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre>Add style 6, &quot;Synth terrain&quot; (The track becomes a landscape): A wireframe landscape whose rows are the spectrum, scrolling toward the camera. Keep the same subject and make it look like professional work, not a template.</pre></div></div></article><article class="card">
+<video src="s7.mp4" poster="s7.jpg" muted loop playsinline preload="none"></video>
+<div><h3><span>#7</span>Liquid blob</h3><p class="d">Chrome that melts on the bass</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre>Add style 7, &quot;Liquid blob&quot; (Chrome that melts on the bass): A chrome sphere displaced by noise whose amplitude follows the bass. Keep the same subject and make it look like professional work, not a template.</pre></div></div></article><article class="card best">
+<video src="s8.mp4" poster="s8.jpg" muted loop playsinline preload="none"></video>
+<div><h3><span>#8</span>Galaxy<em class="tag">BEST</em></h3><p class="d">50,000 stars dance to the drop</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre>Add style 8, &quot;Galaxy&quot; (50,000 stars dance to the drop): 50,000 point particles in a spiral galaxy; rotation and brightness pulse with the drop. Keep the same subject and make it look like professional work, not a template.</pre></div></div></article></div>
+<h2>Where it gets hard</h2><ul class="hard"><li><b>Making it look pro, not like a template.</b> Real light, reflections, depth and particles: expect several rounds of “make it richer” feedback per style.</li><li><b>Timing.</b> Switching styles exactly on the beat, captions synced word by word with the voice.</li><li><b>Voice, music and mix.</b> AI voice-over, a music bed ducked under it, loudness for Instagram and TikTok.</li><li><b>Rendering and exports.</b> GPU-heavy 3D renders that sometimes freeze, two versions per video, covers and captions.</li></ul>
+<section class="kit"><h2>Skip the setup: the Code2Clip Kit</h2>
+<p>Everything behind these videos, ready to run on your machine.</p>
+<ul><li><b>One command installs it all</b> (Node, Remotion, 3D, Python, ffmpeg), Windows and Mac.</li>
+<li><b>One prompt makes the whole video</b>: script, scenes, voice, music, captions, Instagram + TikTok exports.</li>
+<li><b>Every scene from the channel</b> as an editable template, plus each new one as it comes out.</li>
+<li><b>A full video walkthrough</b>, from install to your first posted video.</li></ul><span class="soon">Coming soon. Left your email in DM? You'll be the first to know.</span></section>
+<h2>More free guides</h2><div class="more"><a href="../../guide/game/"><img loading="lazy" src="../../guide/game/cover.jpg" alt=""><span>8 Game art styles</span><small>Keyword: GAME</small></a><a href="../../guide/captions/"><img loading="lazy" src="../../guide/captions/cover.jpg" alt=""><span>8 Caption styles</span><small>Keyword: CAPTIONS</small></a><a href="../../guide/light/"><img loading="lazy" src="../../guide/light/cover.jpg" alt=""><span>8 Lighting setups</span><small>Keyword: LIGHT</small></a><a href="../../guide/text/"><img loading="lazy" src="../../guide/text/cover.jpg" alt=""><span>8 Text animations</span><small>Keyword: TEXT</small></a><a href="../../guide/ads/"><img loading="lazy" src="../../guide/ads/cover.jpg" alt=""><span>8 Ad styles</span><small>Keyword: ADS</small></a><a href="../../guide/logo/"><img loading="lazy" src="../../guide/logo/cover.jpg" alt=""><span>8 Logo reveals</span><small>Keyword: LOGO</small></a><a href="../../guide/vfx/"><img loading="lazy" src="../../guide/vfx/cover.jpg" alt=""><span>8 VFX effects</span><small>Keyword: VFX</small></a><a href="../../guide/edit/"><img loading="lazy" src="../../guide/edit/cover.jpg" alt=""><span>8 Transitions </span><small>Keyword: EDIT</small></a><a href="../../guide/3d/"><img loading="lazy" src="../../guide/3d/cover.jpg" alt=""><span>8 3D looks</span><small>Keyword: 3D</small></a><a href="../../guide/2d/"><img loading="lazy" src="../../guide/2d/cover.jpg" alt=""><span>8 2D styles</span><small>Keyword: 2D</small></a><a href="../../guide/camera/"><img loading="lazy" src="../../guide/camera/cover.jpg" alt=""><span>8 Camera moves</span><small>Keyword: CAMERA</small></a><a href="../../guide/styles/"><img loading="lazy" src="../../guide/styles/cover.jpg" alt=""><span>8 Video styles</span><small>Keyword: STYLES</small></a></div>
+<footer>Code2Clip is an independent creator, not affiliated with Anthropic or OpenAI. Claude Code is a product of Anthropic; Codex is a product of OpenAI. Remotion is free for individuals and small teams; companies may need a <a href="https://www.remotion.dev/license">Remotion license</a>.</footer>
+</div><script>
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{
+ const t=b.parentElement.querySelector('pre').innerText;
+ try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}
+ b.textContent='Copied';b.classList.add('ok');setTimeout(()=>{b.textContent='Copy';b.classList.remove('ok')},1600)}));
+const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.play().catch(()=>{})}else v.pause()}),{threshold:.25});
+document.querySelectorAll('video').forEach(v=>io.observe(v));
+</script></body></html>

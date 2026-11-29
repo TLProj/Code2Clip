@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Code2Clip: free guides</title><meta name="description" content="Videos made 100% with code: the exact prompts to rebuild every Code2Clip video.">
+<meta property="og:title" content="Code2Clip: free guides"><meta property="og:description" content="Videos made 100% with code: the exact prompts to rebuild every Code2Clip video.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body><div class="wrap">
+<header class="top"><a class="logo" href=""><i>&lt;/&gt;</i><span>Code<b>2</b>Clip</span></a></header>
+<section style="padding:10px 0 4px"><span class="kick">Free guides</span>
+<h1>Videos made <em>100% with code</em></h1>
+<p class="lead">Every Code2Clip video, with the exact prompts to rebuild it in Claude Code + Remotion. Pick one.</p></section>
+<h2>All guides</h2><div class="more"><a href="guide/game/"><img loading="lazy" src="guide/game/cover.jpg" alt=""><span>8 Game art styles</span><small>Keyword: GAME</small></a><a href="guide/beat/"><img loading="lazy" src="guide/beat/cover.jpg" alt=""><span>8 Music visualizers</span><small>Keyword: BEAT</small></a><a href="guide/captions/"><img loading="lazy" src="guide/captions/cover.jpg" alt=""><span>8 Caption styles</span><small>Keyword: CAPTIONS</small></a><a href="guide/light/"><img loading="lazy" src="guide/light/cover.jpg" alt=""><span>8 Lighting setups</span><small>Keyword: LIGHT</small></a><a href="guide/text/"><img loading="lazy" src="guide/text/cover.jpg" alt=""><span>8 Text animations</span><small>Keyword: TEXT</small></a><a href="guide/ads/"><img loading="lazy" src="guide/ads/cover.jpg" alt=""><span>8 Ad styles</span><small>Keyword: ADS</small></a><a href="guide/logo/"><img loading="lazy" src="guide/logo/cover.jpg" alt=""><span>8 Logo reveals</span><small>Keyword: LOGO</small></a><a href="guide/vfx/"><img loading="lazy" src="guide/vfx/cover.jpg" alt=""><span>8 VFX effects</span><small>Keyword: VFX</small></a><a href="guide/edit/"><img loading="lazy" src="guide/edit/cover.jpg" alt=""><span>8 Transitions </span><small>Keyword: EDIT</small></a><a href="guide/3d/"><img loading="lazy" src="guide/3d/cover.jpg" alt=""><span>8 3D looks</span><small>Keyword: 3D</small></a><a href="guide/2d/"><img loading="lazy" src="guide/2d/cover.jpg" alt=""><span>8 2D styles</span><small>Keyword: 2D</small></a><a href="guide/camera/"><img loading="lazy" src="guide/camera/cover.jpg" alt=""><span>8 Camera moves</span><small>Keyword: CAMERA</small></a><a href="guide/styles/"><img loading="lazy" src="guide/styles/cover.jpg" alt=""><span>8 Video styles</span><small>Keyword: STYLES</small></a></div><section class="kit"><h2>Skip the setup: the Code2Clip Kit</h2>
+<p>Everything behind these videos, ready to run on your machine.</p>
+<ul><li><b>One command installs it all</b> (Node, Remotion, 3D, Python, ffmpeg), Windows and Mac.</li>
+<li><b>One prompt makes the whole video</b>: script, scenes, voice, music, captions, Instagram + TikTok exports.</li>
+<li><b>Every scene from the channel</b> as an editable template, plus each new one as it comes out.</li>
+<li><b>A full video walkthrough</b>, from install to your first posted video.</li></ul><span class="soon">Coming soon. Left your email in DM? You'll be the first to know.</span></section>
+<footer>Code2Clip is an independent creator, not affiliated with Anthropic or OpenAI. Claude Code is a product of Anthropic; Codex is a product of OpenAI. Remotion is free for individuals and small teams; companies may need a <a href="https://www.remotion.dev/license">Remotion license</a>.</footer>
+</div><script>
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{
+ const t=b.parentElement.querySelector('pre').innerText;
+ try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}
+ b.textContent='Copied';b.classList.add('ok');setTimeout(()=>{b.textContent='Copy';b.classList.remove('ok')},1600)}));
+const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.play().catch(()=>{})}else v.pause()}),{threshold:.25});
+document.querySelectorAll('video').forEach(v=>io.observe(v));
+</script></body></html>
