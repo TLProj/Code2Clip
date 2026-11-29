@@ -6,7 +6,16 @@
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../style.css"></head><body><div class="wrap">
 <header class="top"><a class="logo" href="../../"><i>&lt;/&gt;</i><span>Code<b>2</b>Clip</span></a></header>
-<section class="hero"><div><span class="kick">Free guide · VFX</span>
+<div class="gate" hidden role="dialog" aria-modal="true" aria-labelledby="gt"><div class="gbox">
+<img src="cover.jpg" alt="">
+<h2 id="gt">Unlock the free guide</h2>
+<p>8 VFX effects: every prompt to rebuild the video, copy-paste ready. Enter your email to open it.</p>
+<form class="signup" data-kit="10258294" novalidate>
+<label for="gem">Your email</label>
+<div class="row"><input id="gem" type="email" name="email_address" placeholder="your@email.com" autocomplete="email" required>
+<button class="btn" type="submit">Unlock the guide</button></div>
+<input type="hidden" name="fields[guide]" value="vfx"><input type="hidden" name="fields[source]" value="site">
+<p class="msg" role="status"></p><small>No spam. One email per new guide. Unsubscribe anytime.</small></form></div></div><section class="hero"><div><span class="kick">Free guide · VFX</span>
 <h1>8 <em>VFX</em> effects</h1>
 <p class="lead">One orb, 8 VFX. 100% code, made with Claude Code. Here are the exact prompts to rebuild it yourself.</p></div>
 <img src="cover.jpg" alt="One orb, 8 VFX"></section>
@@ -74,11 +83,20 @@ document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()
  b.textContent='Copied';b.classList.add('ok');setTimeout(()=>{b.textContent='Copy';b.classList.remove('ok')},1600)}));
 const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.play().catch(()=>{})}else v.pause()}),{threshold:.25});
 document.querySelectorAll('video').forEach(v=>io.observe(v));
-document.querySelectorAll('form.signup').forEach(f=>f.addEventListener('submit',async e=>{
+const UA=navigator.userAgent,SRC=/Instagram/i.test(UA)?'instagram':/musical_ly|TikTok|Bytedance/i.test(UA)?'tiktok':'site';
+const KEY='c2c_subscribed';const isSub=()=>{try{return localStorage.getItem(KEY)==='1'}catch(_){return false}};
+const unlock=()=>{try{localStorage.setItem(KEY,'1')}catch(_){}document.body.classList.remove('locked');const g=document.querySelector('.gate');if(g)g.remove()};
+const gate=document.querySelector('.gate');
+if(gate){if(isSub())unlock();else{document.body.classList.add('locked');gate.hidden=false;setTimeout(()=>{const i=gate.querySelector('input[type=email]');if(i)i.focus({preventScroll:true})},300)}}
+document.querySelectorAll('form.signup').forEach(f=>{const s=f.querySelector('input[name="fields[source]"]');if(s)s.value=SRC;
+ f.addEventListener('submit',async e=>{
  e.preventDefault();const m=f.querySelector('.msg'),em=f.querySelector('input[type=email]'),b=f.querySelector('button');
  if(!/^[^@ ]+@[^@ ]+[.][^@ ]+$/.test(em.value.trim())){m.textContent='Please enter a valid email.';return}
  b.disabled=true;m.textContent='Sending...';
  try{const r=await fetch('https://app.kit.com/forms/'+f.dataset.kit+'/subscriptions',{method:'POST',headers:{Accept:'application/json'},body:new FormData(f)});
-  if(!r.ok)throw 0;f.querySelector('.row').remove();m.textContent="You're in! Check your inbox to confirm."}
- catch(_){b.disabled=false;m.textContent='Something went wrong, please try again.'}}));
+  if(!r.ok)throw 0;
+  if(f.closest('.gate')){unlock();return}
+  try{localStorage.setItem(KEY,'1')}catch(_){}
+  f.querySelector('.row').remove();m.textContent="You're in! Check your inbox to confirm."}
+ catch(_){b.disabled=false;m.textContent='Something went wrong, please try again.'}})});
 </script></body></html>
